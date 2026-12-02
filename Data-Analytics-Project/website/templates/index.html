@@ -2,52 +2,64 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Product Analytics Dashboard</title>
+    <title>Student Depression Analytics Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='index_style.css') }}">
 </head>
 <body>
-    <h1>Product Analytics Dashboard</h1>
+    <h1>Student Depression Analytics Dashboard</h1>
     <form action="{{ url_for('records') }}" method="get">
         <button type="submit">Show Records</button>
     </form>
+
     {% if show_records %}
-    <h2>Product Records</h2>
+    <h2>Student Records</h2>
     <table>
-        <thead><tr>
-            <th>Gender</th><th>Age</th><th>CGPA</th>
-            <th>Health_Condition</th><th>Depression</th>
-        </tr></thead>
+        <thead>
+            <tr>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>CGPA</th>
+                <th>Health Condition</th>
+                <th>Depression</th>
+            </tr>
+        </thead>
         <tbody>
-        {% for cleaned_dataset in cleaned_dataset %}
-        <tr>
-            <td>{{ cleaned_dataset['Gender'] }}</td>
-            <td>{{ cleaned_dataset['Age'] }}</td>
-            <td>{{ cleaned_dataset['CGPA'] }}</td>
-            <td>{{ cleaned_dataset['heath_condition'] }}</td>
-            <td>{{ cleaned_dataset['Depression'] }}</td>
-        </tr>
-        {% else %}
-        <tr><td colspan="5">No records found.</td></tr>
-        {% endfor %}
+            {% for row in cleaned_dataset %}
+            <tr>
+                <td>{{ row['Gender'] }}</td>
+                <td>{{ row['Age'] }}</td>
+                <td>{{ row['CGPA'] }}</td>
+                <!-- Verify if your DB column is 'Health_Condition' or 'heath_condition' -->
+                <td>{{ row['Health_Condition'] }}</td>
+                <td>{{ row['Depression'] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No records found.</td></tr>
+            {% endfor %}
         </tbody>
     </table>
-        <h2>Product Quantity by Category</h2>
-    <div class="chart"><canvas id="productChart"></canvas></div>
+
+    <h2>Student Count by Category</h2>
+    <div class="chart"><canvas id="studentChart"></canvas></div>
     <script>
-        new Chart(document.getElementById('productChart'), {
+        new Chart(document.getElementById('studentChart'), {
             type: 'bar',
             data: {
                 labels: {{ chart_labels | tojson }},
-                datasets: [{label: 'Total Quantity',
-                            data: {{ chart_values | tojson }},
-                            backgroundColor: 'steelblue'}]
+                datasets: [{
+                    label: 'Number of Students',
+                    data: {{ chart_values | tojson }},
+                    backgroundColor: 'steelblue'
+                }]
             },
-            options: {scales: {y: {beginAtZero: true}}}
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
         });
     </script>
     {% endif %}
 </body>
 </html>
-
-
