@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Analytics Dashboard</title>
+</head>
+<body>
+    <h1>Product Analytics Dashboard</h1>
+    <form action="{{ url_for('records') }}" method="get">
+        <button type="submit">Show Records</button>
+    </form>
+    {% if show_records %}
+    <h2>Product Records</h2>
+    <table>
+        <thead><tr>
+            <th>ID</th><th>Product</th><th>Category</th>
+            <th>Price</th><th>Quantity</th>
+        </tr></thead>
+        <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product['product_id'] }}</td>
+            <td>{{ product['product_name'] }}</td>
+            <td>{{ product['category'] }}</td>
+            <td>{{ product['price'] }}</td>
+            <td>{{ product['quantity'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No records found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+</html>

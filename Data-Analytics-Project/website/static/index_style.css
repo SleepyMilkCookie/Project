@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; color: #243447; }
+button { background: #003366; color: white; padding: 12px 20px; border: 0; border-radius: 5px; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+th { background: #003366; color: white; }
+.chart { max-width: 700px; background: white; padding: 20px; }
