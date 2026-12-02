@@ -3,12 +3,15 @@ from pathlib import Path
 import sqlite3
 
 app = Flask(__name__)
-DB_PATH = "C:\\Users\\paula\\OneDrive\\Documents\\DAB111 - Python Programing\\python-fileio-lab\\WelcomeScreen\\Data-Analytics-Project\\database\\dab111project.db"
+
+# Portable path for all GitHub teammates (Windows, Mac, Linux)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DB_PATH = PROJECT_ROOT / "database" / "dab111project.db"
 
 def get_db_connection():
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    return cursor
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.row_factory = sqlite3.Row
+    return conn
 
 @app.route("/")
 def index():
@@ -18,18 +21,23 @@ def index():
 def records():
     conn = get_db_connection()
     try:
-        cleaned_dataset = conn.execute("SELECT * FROM StudentDepression_Detection").fetchall()
+        dataset = conn.execute("SELECT * FROM StudentDepression_Detection").fetchall()
     finally:
         conn.close()
-    chart_data = {}
-    for cleaned_dataset in cleaned_dataset:
-        category = cleaned_dataset[""]
-        chart_data[category] = chart_data.get(category, 0) + cleaned_dataset["Gender"]
 
-    return render_template("index.html", show_records=True,
-                           products=cleaned_dataset,
-                           chart_labels=list(chart_data.keys()),
-                           chart_values=list(chart_data.values()))
+    # Count students by Gender (or change "Gender" to "Depression" / "Health_Condition")
+    chart_data = {}
+    for row in dataset:
+        category = str(row["Gender"])
+        chart_data[category] = chart_data.get(category, 0) + 1
+
+    return render_template(
+        "index.html",
+        show_records=True,
+        cleaned_dataset=dataset,
+        chart_labels=list(chart_data.keys()),
+        chart_values=list(chart_data.values())
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
