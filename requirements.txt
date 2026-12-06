@@ -1,2 +1,7 @@
+pathlib
+sqlite3
+matplotlib
 flask
+matplot.lib.pyplot
 pandas
+seaborn
